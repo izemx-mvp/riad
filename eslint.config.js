@@ -6,7 +6,10 @@ import reactRefresh from "eslint-plugin-react-refresh";
 import tseslint from "typescript-eslint";
 
 export default tseslint.config(
-  { ignores: ["dist", ".output", ".vinxi", ".oj-cache"] },
+  {
+    // Lovable-generated integration code ("Do not edit"): not linted or reformatted here.
+    ignores: ["dist", ".output", ".vinxi", ".oj-cache", "src/integrations/supabase/**"],
+  },
   {
     extends: [js.configs.recommended, ...tseslint.configs.recommended],
     files: ["**/*.{ts,tsx}"],

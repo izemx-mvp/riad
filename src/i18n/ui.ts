@@ -1,0 +1,83 @@
+import { siteConfig, siteName } from "@/config/site";
+import { formatMad } from "@/data/rooms";
+
+/** Shared UI dictionary (FR + EN). Page-specific copy lives next to each page. */
+export const ui = {
+  nav: {
+    riad: { fr: "Le Riad", en: "The Riad" },
+    rooms: { fr: "Chambres & Suites", en: "Rooms & Suites" },
+    experiences: { fr: "Spa & Expériences", en: "Spa & Experiences" },
+    gallery: { fr: "Galerie", en: "Gallery" },
+    fes: { fr: "Fès", en: "Fès" },
+    contact: { fr: "Contact", en: "Contact" },
+    book: { fr: "Réserver", en: "Book" },
+    menu: { fr: "Menu", en: "Menu" },
+    openMenu: { fr: "Ouvrir le menu", en: "Open menu" },
+    closeMenu: { fr: "Fermer le menu", en: "Close menu" },
+    home: { fr: `Accueil — ${siteName}`, en: `Home — ${siteName}` },
+    language: { fr: "Langue", en: "Language" },
+    skip: { fr: "Aller au contenu", en: "Skip to content" },
+  },
+  concept: siteConfig.concept,
+  common: {
+    from: { fr: "À partir de", en: "From" },
+    perNight: { fr: "/ nuit", en: "/ night" },
+    breakfastIncluded: { fr: "Petit-déjeuner inclus", en: "Breakfast included" },
+    discover: { fr: "Découvrir", en: "Discover" },
+    seeAll: { fr: "Tout voir", en: "See all" },
+    seeRoom: { fr: "Voir la chambre", en: "View room" },
+    onRequest: { fr: "Sur demande", en: "On request" },
+    request: { fr: "Demander", en: "Request" },
+    included: { fr: "Inclus", en: "Included" },
+    walk: { fr: "min à pied", en: "min walk" },
+    previous: { fr: "Précédent", en: "Previous" },
+    next: { fr: "Suivant", en: "Next" },
+    close: { fr: "Fermer", en: "Close" },
+    adults: { fr: "Adultes", en: "Adults" },
+    children: { fr: "Enfants", en: "Children" },
+    guests: { fr: "personnes", en: "guests" },
+    whatsapp: { fr: "Écrire sur WhatsApp", en: "Message us on WhatsApp" },
+    continueWhatsapp: { fr: "Continuer sur WhatsApp", en: "Continue on WhatsApp" },
+    backHome: { fr: "Retour à l'accueil", en: "Back to home" },
+  },
+  priceFrom: {
+    fr: `À partir de ${formatMad(siteConfig.priceFrom.mad)} / nuit`,
+    en: `From €${siteConfig.priceFrom.eur} / night`,
+  },
+  booking: {
+    arrival: { fr: "Arrivée", en: "Arrival" },
+    departure: { fr: "Départ", en: "Departure" },
+    check: { fr: "Vérifier les disponibilités", en: "Check availability" },
+    book: { fr: "Réserver", en: "Book" },
+    label: { fr: "Demande de réservation rapide", en: "Quick booking request" },
+  },
+  footer: {
+    line: {
+      fr: "Une maison d'hôtes au cœur de Fès el-Bali, à deux pas de la Quaraouiyine, la plus ancienne université du monde.",
+      en: "A guesthouse in the heart of Fès el-Bali, steps from Al Quaraouiyine, the oldest university in the world.",
+    },
+    explore: { fr: "Explorer", en: "Explore" },
+    contact: { fr: "Nous joindre", en: "Get in touch" },
+    newsletter: { fr: "Lettre de la médina", en: "Letters from the medina" },
+    newsletterText: {
+      fr: "Quelques nouvelles par saison : la maison, Fès, nos adresses.",
+      en: "A few letters a season: the house, Fès, our favourite places.",
+    },
+    emailPlaceholder: { fr: "Votre adresse e-mail", en: "Your email address" },
+    subscribe: { fr: "S'inscrire", en: "Subscribe" },
+    subscribed: {
+      fr: "Merci, votre inscription est bien notée. À très bientôt à Fès.",
+      en: "Thank you, you are on the list. See you soon in Fès.",
+    },
+    invalidEmail: {
+      fr: "Merci d'indiquer une adresse e-mail valide.",
+      en: "Please enter a valid email address.",
+    },
+    sister: { fr: "Notre maison sœur :", en: "Our sister house:" },
+    legal: { fr: "Mentions légales", en: "Legal notice" },
+    privacy: { fr: "Confidentialité", en: "Privacy" },
+    rights: { fr: "Tous droits réservés.", en: "All rights reserved." },
+    follow: { fr: "Suivez-nous", en: "Follow us" },
+    hours: { fr: "Arrivée 14 h · Départ 12 h", en: "Check-in 2 pm · Check-out 12 pm" },
+  },
+} as const;

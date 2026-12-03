@@ -10,33 +10,154 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ConfidentialiteRouteImport } from './routes/confidentialite'
+import { Route as ExperiencesRouteImport } from './routes/experiences'
+import { Route as FesRouteImport } from './routes/fes'
+import { Route as GalerieRouteImport } from './routes/galerie'
+import { Route as LeRiadRouteImport } from './routes/le-riad'
+import { Route as MentionsLegalesRouteImport } from './routes/mentions-legales'
+import { Route as ReserverRouteImport } from './routes/reserver'
+import { Route as ChambresIndexRouteImport } from './routes/chambres/index'
+import { Route as ChambresSlugRouteImport } from './routes/chambres/$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ConfidentialiteRoute = ConfidentialiteRouteImport.update({
+  id: '/confidentialite',
+  path: '/confidentialite',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ExperiencesRoute = ExperiencesRouteImport.update({
+  id: '/experiences',
+  path: '/experiences',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FesRoute = FesRouteImport.update({
+  id: '/fes',
+  path: '/fes',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GalerieRoute = GalerieRouteImport.update({
+  id: '/galerie',
+  path: '/galerie',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LeRiadRoute = LeRiadRouteImport.update({
+  id: '/le-riad',
+  path: '/le-riad',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MentionsLegalesRoute = MentionsLegalesRouteImport.update({
+  id: '/mentions-legales',
+  path: '/mentions-legales',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ReserverRoute = ReserverRouteImport.update({
+  id: '/reserver',
+  path: '/reserver',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ChambresIndexRoute = ChambresIndexRouteImport.update({
+  id: '/chambres/',
+  path: '/chambres/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ChambresSlugRoute = ChambresSlugRouteImport.update({
+  id: '/chambres/$slug',
+  path: '/chambres/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/confidentialite': typeof ConfidentialiteRoute
+  '/experiences': typeof ExperiencesRoute
+  '/fes': typeof FesRoute
+  '/galerie': typeof GalerieRoute
+  '/le-riad': typeof LeRiadRoute
+  '/mentions-legales': typeof MentionsLegalesRoute
+  '/reserver': typeof ReserverRoute
+  '/chambres/$slug': typeof ChambresSlugRoute
+  '/chambres/': typeof ChambresIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/confidentialite': typeof ConfidentialiteRoute
+  '/experiences': typeof ExperiencesRoute
+  '/fes': typeof FesRoute
+  '/galerie': typeof GalerieRoute
+  '/le-riad': typeof LeRiadRoute
+  '/mentions-legales': typeof MentionsLegalesRoute
+  '/reserver': typeof ReserverRoute
+  '/chambres/$slug': typeof ChambresSlugRoute
+  '/chambres': typeof ChambresIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/confidentialite': typeof ConfidentialiteRoute
+  '/experiences': typeof ExperiencesRoute
+  '/fes': typeof FesRoute
+  '/galerie': typeof GalerieRoute
+  '/le-riad': typeof LeRiadRoute
+  '/mentions-legales': typeof MentionsLegalesRoute
+  '/reserver': typeof ReserverRoute
+  '/chambres/$slug': typeof ChambresSlugRoute
+  '/chambres/': typeof ChambresIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/confidentialite'
+    | '/experiences'
+    | '/fes'
+    | '/galerie'
+    | '/le-riad'
+    | '/mentions-legales'
+    | '/reserver'
+    | '/chambres/$slug'
+    | '/chambres/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/confidentialite'
+    | '/experiences'
+    | '/fes'
+    | '/galerie'
+    | '/le-riad'
+    | '/mentions-legales'
+    | '/reserver'
+    | '/chambres/$slug'
+    | '/chambres'
+  id:
+    | '__root__'
+    | '/'
+    | '/confidentialite'
+    | '/experiences'
+    | '/fes'
+    | '/galerie'
+    | '/le-riad'
+    | '/mentions-legales'
+    | '/reserver'
+    | '/chambres/$slug'
+    | '/chambres/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ConfidentialiteRoute: typeof ConfidentialiteRoute
+  ExperiencesRoute: typeof ExperiencesRoute
+  FesRoute: typeof FesRoute
+  GalerieRoute: typeof GalerieRoute
+  LeRiadRoute: typeof LeRiadRoute
+  MentionsLegalesRoute: typeof MentionsLegalesRoute
+  ReserverRoute: typeof ReserverRoute
+  ChambresSlugRoute: typeof ChambresSlugRoute
+  ChambresIndexRoute: typeof ChambresIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +169,83 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/confidentialite': {
+      id: '/confidentialite'
+      path: '/confidentialite'
+      fullPath: '/confidentialite'
+      preLoaderRoute: typeof ConfidentialiteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/experiences': {
+      id: '/experiences'
+      path: '/experiences'
+      fullPath: '/experiences'
+      preLoaderRoute: typeof ExperiencesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/fes': {
+      id: '/fes'
+      path: '/fes'
+      fullPath: '/fes'
+      preLoaderRoute: typeof FesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/galerie': {
+      id: '/galerie'
+      path: '/galerie'
+      fullPath: '/galerie'
+      preLoaderRoute: typeof GalerieRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/le-riad': {
+      id: '/le-riad'
+      path: '/le-riad'
+      fullPath: '/le-riad'
+      preLoaderRoute: typeof LeRiadRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/mentions-legales': {
+      id: '/mentions-legales'
+      path: '/mentions-legales'
+      fullPath: '/mentions-legales'
+      preLoaderRoute: typeof MentionsLegalesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reserver': {
+      id: '/reserver'
+      path: '/reserver'
+      fullPath: '/reserver'
+      preLoaderRoute: typeof ReserverRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/chambres/': {
+      id: '/chambres/'
+      path: '/chambres'
+      fullPath: '/chambres/'
+      preLoaderRoute: typeof ChambresIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/chambres/$slug': {
+      id: '/chambres/$slug'
+      path: '/chambres/$slug'
+      fullPath: '/chambres/$slug'
+      preLoaderRoute: typeof ChambresSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ConfidentialiteRoute: ConfidentialiteRoute,
+  ExperiencesRoute: ExperiencesRoute,
+  FesRoute: FesRoute,
+  GalerieRoute: GalerieRoute,
+  LeRiadRoute: LeRiadRoute,
+  MentionsLegalesRoute: MentionsLegalesRoute,
+  ReserverRoute: ReserverRoute,
+  ChambresSlugRoute: ChambresSlugRoute,
+  ChambresIndexRoute: ChambresIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
