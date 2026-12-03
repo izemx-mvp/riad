@@ -15,7 +15,8 @@ import { useEffect, useRef, type ReactNode } from "react";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { Emblem, LogoStacked, StarDivider } from "@/components/brand";
-import { PageLoader, WhatsAppButton } from "@/components/layout/Chrome";
+import { FloatingActions } from "@/components/chatbot/FloatingActions";
+import { PageLoader } from "@/components/layout/Chrome";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { siteName } from "@/config/site";
@@ -136,7 +137,7 @@ function RootShell({ children }: { children: ReactNode }) {
             <Header />
             <main id="main">{children}</main>
             <Footer />
-            <WhatsAppButton />
+            <FloatingActions />
           </MotionConfig>
         </I18nProvider>
         <Scripts />

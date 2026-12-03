@@ -28,6 +28,8 @@ type ReserveSearch = {
   children?: number;
   room?: string;
   extra?: ExtraKey;
+  /** several extras, comma-separated in the URL (used by the chat concierge) */
+  extras?: ExtraKey[];
   message?: string;
 };
 
@@ -54,6 +56,11 @@ function validateSearch(search: Record<string, unknown>): ReserveSearch {
   if (room && rooms.some((r) => r.slug === room)) out.room = room;
   const extra = str(search["extra"]);
   if (extra && extraKeys.includes(extra)) out.extra = extra as ExtraKey;
+  const extrasList = str(search["extras"]);
+  if (extrasList) {
+    const keys = extrasList.split(",").filter((k) => extraKeys.includes(k)) as ExtraKey[];
+    if (keys.length > 0) out.extras = Array.from(new Set(keys));
+  }
   const message = str(search["message"]);
   if (message) out.message = message.slice(0, 500);
   return out;
@@ -242,7 +249,7 @@ function BookingForm() {
       adults: String(search.adults ?? 2),
       children: String(search.children ?? 0),
       room: search.room ?? "none",
-      extras: search.extra ? [search.extra] : [],
+      extras: Array.from(new Set([...(search.extras ?? []), ...(search.extra ? [search.extra] : [])])),
       name: "",
       email: "",
       phone: "",
@@ -260,8 +267,16 @@ function BookingForm() {
       ...(search.adults ? { adults: String(search.adults) } : {}),
       ...(search.children !== undefined ? { children: String(search.children) } : {}),
       ...(search.room ? { room: search.room } : {}),
-      ...(search.extra
-        ? { extras: Array.from(new Set([...(prev.extras ?? []), search.extra])) }
+      ...(search.extra || search.extras
+        ? {
+            extras: Array.from(
+              new Set([
+                ...(prev.extras ?? []),
+                ...(search.extras ?? []),
+                ...(search.extra ? [search.extra] : []),
+              ]),
+            ),
+          }
         : {}),
       ...(search.message ? { message: search.message } : {}),
     }));

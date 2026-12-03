@@ -3,7 +3,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { Expand } from "lucide-react";
 import { useMemo, useState } from "react";
 
-import { toRoman } from "@/components/book";
+import { toRoman } from "@/lib/roman";
 import { Img } from "@/components/Img";
 import { Lightbox } from "@/components/Lightbox";
 import { FinalCta, PageHero } from "@/components/sections";

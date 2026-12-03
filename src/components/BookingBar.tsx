@@ -64,7 +64,7 @@ export function BookingBar({
   );
 
   return (
-    <div className={className}>
+    <div className={className} data-fab-avoid>
       <Link to="/reserver" className="btn-brass w-full md:hidden">
         {t(ui.nav.book)}
       </Link>

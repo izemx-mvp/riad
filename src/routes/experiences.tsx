@@ -1,9 +1,7 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, Clock } from "lucide-react";
+import { createFileRoute } from "@tanstack/react-router";
 
-import { ZelligeStar } from "@/components/brand";
-import { Img } from "@/components/Img";
-import { ChapterHeading, OrnamentBand, Panels, toRoman } from "@/components/book";
+import {ChapterHeading, OrnamentBand, Panels } from "@/components/book";
+import { toRoman } from "@/lib/roman";
 import { FinalCta, PageHero } from "@/components/sections";
 import { siteName } from "@/config/site";
 import { experienceGroups, experiences } from "@/data/experiences";

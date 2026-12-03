@@ -4,6 +4,7 @@ import { whatsappDefaultMessage } from "@/config/site";
 import { useI18n } from "@/i18n/i18n";
 import { ui } from "@/i18n/ui";
 import { whatsappUrl } from "@/lib/site";
+import { cn } from "@/lib/utils";
 
 function WhatsAppGlyph({ className }: { className?: string }) {
   return (
@@ -13,7 +14,8 @@ function WhatsAppGlyph({ className }: { className?: string }) {
   );
 }
 
-export function WhatsAppButton() {
+/** `floating` = fixed bottom-right on its own; false when placed inside the floating stack. */
+export function WhatsAppButton({ floating = true }: { floating?: boolean }) {
   const { t } = useI18n();
   return (
     <a
@@ -22,7 +24,10 @@ export function WhatsAppButton() {
       rel="noopener noreferrer"
       aria-label={t(ui.common.whatsapp)}
       title={t(ui.common.whatsapp)}
-      className="group fixed bottom-5 right-5 z-40 inline-flex h-14 w-14 items-center justify-center rounded-full border border-brass/50 bg-fes text-ivory shadow-[0_12px_30px_-10px_oklch(0.235_0.055_264/0.6)] transition-transform duration-300 hover:-translate-y-0.5 hover:bg-fes-soft md:bottom-7 md:right-7"
+      className={cn(
+        "group inline-flex h-14 w-14 items-center justify-center rounded-full border border-brass/50 bg-fes text-ivory shadow-[0_12px_30px_-10px_oklch(0.235_0.055_264/0.6)] transition-transform duration-300 hover:-translate-y-0.5 hover:bg-fes-soft",
+        floating && "fixed bottom-5 right-5 z-40 md:bottom-7 md:right-7",
+      )}
     >
       <WhatsAppGlyph className="h-6 w-6 text-brass-light transition-colors group-hover:text-ivory" />
     </a>

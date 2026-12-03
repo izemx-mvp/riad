@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowUpRight, BedDouble, Maximize2, Users } from "lucide-react";
 
-import { toRoman } from "@/components/book";
+import { toRoman } from "@/lib/roman";
 import { Img } from "@/components/Img";
 import { ArchReveal } from "@/components/motion";
 import type { Room } from "@/data/rooms";

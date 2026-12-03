@@ -7,12 +7,12 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-import { ZelligeStar } from "@/components/brand";
 import { FesMap } from "@/components/FesMap";
 import { Img } from "@/components/Img";
 import { ArchReveal, Reveal, Stagger, StaggerItem } from "@/components/motion";
 import { FinalCta, PageHero } from "@/components/sections";
-import { ChapterHeading, toRoman } from "@/components/book";
+import {ChapterHeading } from "@/components/book";
+import { toRoman } from "@/lib/roman";
 import { siteName } from "@/config/site";
 import { faq, landmarks } from "@/data/fes";
 import { useI18n } from "@/i18n/i18n";

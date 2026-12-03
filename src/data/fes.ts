@@ -100,8 +100,19 @@ export const landmarks: Landmark[] = [
   },
 ];
 
-export const faq: { q: L; a: L }[] = [
+export type FaqId =
+  | "checkin"
+  | "transfer"
+  | "parking"
+  | "children"
+  | "breakfast"
+  | "payment"
+  | "cancellation"
+  | "accessibility";
+
+export const faq: { id: FaqId; q: L; a: L }[] = [
   {
+    id: "checkin",
     q: {
       fr: "À quelle heure se font l'arrivée et le départ ?",
       en: "What are the check-in and check-out times?",
@@ -112,6 +123,7 @@ export const faq: { q: L; a: L }[] = [
     },
   },
   {
+    id: "transfer",
     q: {
       fr: "Proposez-vous un transfert depuis l'aéroport ?",
       en: "Do you offer an airport transfer?",
@@ -122,6 +134,7 @@ export const faq: { q: L; a: L }[] = [
     },
   },
   {
+    id: "parking",
     q: { fr: "Où puis-je me garer ?", en: "Where can I park?" },
     a: {
       fr: "La médina est piétonne. Un parking gardé se trouve à Bab R'cif, à 7 minutes à pied. Prévenez-nous de votre heure d'arrivée : nous venons vous chercher et portons vos bagages.",
@@ -129,6 +142,7 @@ export const faq: { q: L; a: L }[] = [
     },
   },
   {
+    id: "children",
     q: { fr: "Les enfants sont-ils les bienvenus ?", en: "Are children welcome?" },
     a: {
       fr: "Bien sûr. La Suite Fatima accueille deux enfants, la Suite Mariam un enfant. Le patio abrite une piscine : nous demandons aux parents de garder un œil sur les plus petits.",
@@ -136,6 +150,7 @@ export const faq: { q: L; a: L }[] = [
     },
   },
   {
+    id: "breakfast",
     q: { fr: "Le petit-déjeuner est-il inclus ?", en: "Is breakfast included?" },
     a: {
       fr: "Oui, le petit-déjeuner fassi est inclus pour tous nos hôtes. Il est servi au patio ou sur le rooftop. Notre restaurant propose aussi le déjeuner et le dîner, sur réservation.",
@@ -143,6 +158,7 @@ export const faq: { q: L; a: L }[] = [
     },
   },
   {
+    id: "payment",
     q: {
       fr: "Quels moyens de paiement acceptez-vous ?",
       en: "Which payment methods do you accept?",
@@ -153,6 +169,7 @@ export const faq: { q: L; a: L }[] = [
     },
   },
   {
+    id: "cancellation",
     q: { fr: "Quelles sont les conditions d'annulation ?", en: "What is the cancellation policy?" },
     a: {
       fr: "Les conditions dépendent de la saison et de la durée du séjour ; elles vous sont communiquées par écrit avec la confirmation de votre réservation, avant tout paiement.",
@@ -160,6 +177,7 @@ export const faq: { q: L; a: L }[] = [
     },
   },
   {
+    id: "accessibility",
     q: { fr: "La médina est-elle accessible ?", en: "Is the medina accessible?" },
     a: {
       fr: "Les ruelles de Fès el-Bali sont étroites, pavées et parfois en pente, et le riad compte plusieurs niveaux sans ascenseur. Contactez-nous avant de réserver : nous vous conseillerons la chambre la plus adaptée.",

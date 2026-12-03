@@ -3,7 +3,8 @@ import { AnimatePresence, motion } from "framer-motion";
 import { useState, type ReactNode } from "react";
 
 import { amenityIcons } from "@/components/amenity-icons";
-import { AppLink, ChapterHeading, toRoman } from "@/components/book";
+import {AppLink, ChapterHeading } from "@/components/book";
+import { toRoman } from "@/lib/roman";
 import { Reveal, Stagger, StaggerItem } from "@/components/motion";
 import { RoomCard } from "@/components/RoomCard";
 import { FinalCta, PageHero } from "@/components/sections";

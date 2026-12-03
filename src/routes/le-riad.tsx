@@ -14,14 +14,12 @@ import {
 
 import { ZelligeStar } from "@/components/brand";
 import { Img } from "@/components/Img";
-import {
-  ChapterHeading,
+import {ChapterHeading,
   Marginalia,
   OpenBook,
   OrnamentBand,
-  Panels,
-  toRoman,
-} from "@/components/book";
+  Panels } from "@/components/book";
+import { toRoman } from "@/lib/roman";
 import { ArchReveal, Reveal, Stagger, StaggerItem } from "@/components/motion";
 import { FinalCta, Marquee, PageHero } from "@/components/sections";
 import { siteName } from "@/config/site";

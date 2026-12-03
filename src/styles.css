@@ -566,6 +566,33 @@
   transform-origin: 60% 50%;
 }
 
+@keyframes chat-pulse {
+  0% {
+    box-shadow: 0 0 0 0 oklch(0.681 0.101 81.6 / 55%);
+  }
+  100% {
+    box-shadow: 0 0 0 18px oklch(0.681 0.101 81.6 / 0%);
+  }
+}
+.chat-pulse-once {
+  animation: chat-pulse 1.4s ease-out 5s 2;
+}
+@keyframes chat-dot {
+  0%,
+  80%,
+  100% {
+    opacity: 0.25;
+    transform: translateY(0);
+  }
+  40% {
+    opacity: 1;
+    transform: translateY(-3px);
+  }
+}
+.chat-dot {
+  animation: chat-dot 1.2s ease-in-out infinite;
+}
+
 @keyframes marquee {
   from {
     transform: translate3d(0, 0, 0);
@@ -639,6 +666,8 @@
     scroll-behavior: auto;
   }
   .ken-burns,
+  .chat-pulse-once,
+  .chat-dot,
   .marquee-track,
   .spin-slow,
   .scroll-cue,

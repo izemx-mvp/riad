@@ -22,29 +22,10 @@ import { useI18n } from "@/i18n/i18n";
 import { ui } from "@/i18n/ui";
 import type { ImageKey } from "@/lib/images";
 import { roomImage } from "@/lib/images";
+import { toRoman } from "@/lib/roman";
 import { cn } from "@/lib/utils";
 
 type Tone = "dark" | "light";
-
-export function toRoman(n: number): string {
-  const map: [number, string][] = [
-    [50, "L"],
-    [40, "XL"],
-    [10, "X"],
-    [9, "IX"],
-    [5, "V"],
-    [4, "IV"],
-    [1, "I"],
-  ];
-  let out = "";
-  for (const [v, s] of map) {
-    while (n >= v) {
-      out += s;
-      n -= v;
-    }
-  }
-  return out;
-}
 
 /** Internal link from a plain path (keeps client-side routing). */
 export function AppLink({
